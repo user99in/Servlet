@@ -1,0 +1,169 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8" %>
+<%
+String username = request.getParameter("username");
+String password = request.getParameter("password");
+
+if(username != null && password != null){
+    if("admin".equals(username) && "1234".equals(password)){
+        session.setAttribute("user", username);
+    } else {
+        response.sendRedirect("login.jsp");
+        return;
+    }
+}
+
+if(session.getAttribute("user") == null){
+    response.sendRedirect("login.jsp");
+    return;
+}
+%>
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+<style>
+body{
+    font-family: Arial;
+    background:#f4f6f9;
+    padding:40px;
+}
+.container{
+    max-width:800px;
+    margin:auto;
+}
+.card{
+    background:white;
+    padding:20px;
+    border-radius:8px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.1);
+    margin-bottom:20px;
+}
+input, select{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+}
+button{
+    padding:10px 20px;
+    background:#667eea;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+button:hover{
+    background:#5563c1;
+}
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+th, td{
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:center;
+}
+th{
+    background:#667eea;
+    color:white;
+}
+.delete-btn{
+    background:red;
+    color:white;
+    border:none;
+    padding:5px 10px;
+    cursor:pointer;
+}
+.logout{
+    float:right;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h2>Welcome <%= session.getAttribute("user") %> 🎉 
+<a class="logout" href="logout.jsp">Logout</a>
+</h2>
+
+<div class="card">
+<h3>Add Work Entry</h3>
+
+<input type="text" id="name" placeholder="Name">
+<input type="text" id="phone" placeholder="Phone Number">
+
+<select id="type">
+    <option>Personal</option>
+    <option>Office</option>
+    <option>Other</option>
+</select>
+
+<button onclick="addEntry()">Save Entry</button>
+</div>
+
+<div class="card">
+<h3>Saved Entries</h3>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Phone</th>
+<th>Type</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="dataTable"></tbody>
+</table>
+</div>
+
+</div>
+
+<script>
+function loadData(){
+    let data = JSON.parse(localStorage.getItem("workData")) || [];
+    let table = document.getElementById("dataTable");
+    table.innerHTML = "";
+    data.forEach((item,index)=>{
+        table.innerHTML += `
+        <tr>
+            <td>${item.name}</td>
+            <td>${item.phone}</td>
+            <td>${item.type}</td>
+            <td><button class="delete-btn" onclick="deleteEntry(${index})">Delete</button></td>
+        </tr>`;
+    });
+}
+
+function addEntry(){
+    let name = document.getElementById("name").value;
+    let phone = document.getElementById("phone").value;
+    let type = document.getElementById("type").value;
+
+    if(name=="" || phone==""){
+        alert("Please fill all fields");
+        return;
+    }
+
+    let data = JSON.parse(localStorage.getItem("workData")) || [];
+    data.push({name, phone, type});
+    localStorage.setItem("workData", JSON.stringify(data));
+
+    document.getElementById("name").value="";
+    document.getElementById("phone").value="";
+
+    loadData();
+}
+
+function deleteEntry(index){
+    let data = JSON.parse(localStorage.getItem("workData")) || [];
+    data.splice(index,1);
+    localStorage.setItem("workData", JSON.stringify(data));
+    loadData();
+}
+
+window.onload = loadData;
+</script>
+
+</body>
+</html>

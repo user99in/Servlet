@@ -1,0 +1,22 @@
+<html>
+<body>
+
+	<form action="respones.jsp" method="post">
+	
+		Select the Capital of india
+		
+		<input type="radio" name="rdb_captial" value="Lucknow"> Lucknow
+		<input type="radio" name="rdb_captial" value="Delhi"> Delhi
+		<input type="radio" name="rdb_captial" value="Kanpur"> Kanpur
+		<input type="radio" name="rdb_captial" value="Balrampur"> Balrampur
+		
+		
+		<input type="submit" value="Post to server">
+	
+	</form>
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename resource &apos;jdbc/src/main/webapp/recap.jsp&apos; to &apos;logout.jsp&apos;" description="Rename resource &apos;recap.jsp&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="src/main/webapp/recap.jsp" name="logout.jsp" stamp="1772185194595" updateReferences="true"/>
+</session>

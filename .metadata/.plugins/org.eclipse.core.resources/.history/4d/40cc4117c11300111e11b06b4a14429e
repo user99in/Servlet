@@ -1,0 +1,31 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8" %>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+</head>
+<body style="font-family: Arial; text-align:center; margin-top:100px;">
+
+<%
+    String username = request.getParameter("username");
+    String password = request.getParameter("password");
+
+    if("admin".equals(username) && "1234".equals(password)){
+%>
+
+        <h2>Welcome <%= username %> 🎉</h2>
+        <h3 style="color:green;">Login Successful</h3>
+
+<%
+    } else {
+%>
+
+        <h3 style="color:red;">Invalid Username or Password ❌</h3>
+        <a href="login.jsp">Try Again</a>
+
+<%
+    }
+%>
+
+</body>
+</html>

@@ -1,0 +1,19 @@
+/**
+ * 
+ */
+
+function makeRequestObject(){
+	var xmlHttp = false ;
+	try{
+		xmlHttp=new ActiveXObject(MsxmlHttp2.xmlHttp);
+	}
+	catch{
+		xmlHttp=new ActiveXObject(MsxmlHttp2.xmlHttp);
+	}
+	catch(E)
+	{
+		xmlHttp = false;
+	}
+	
+	
+}

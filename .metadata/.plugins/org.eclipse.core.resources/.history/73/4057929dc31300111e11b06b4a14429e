@@ -1,0 +1,84 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8" %>
+<%
+    String username = request.getParameter("username");
+    String password = request.getParameter("password");
+
+    // If coming from login page
+    if(username != null && password != null){
+        if("admin".equals(username) && "1234".equals(password)){
+            session.setAttribute("user", username);
+        } else {
+            response.sendRedirect("login.jsp");
+            return;
+        }
+    }
+
+    // Check session
+    if(session.getAttribute("user") == null){
+        response.sendRedirect("login.jsp");
+        return;
+    }
+%>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+</head>
+<body style="font-family: Arial; text-align:center; margin-top:40px;">
+
+<h2>Welcome <%= session.getAttribute("user") %> 🎉</h2>
+
+<h3>Work Entry Form</h3>
+
+<form method="post">
+    Name:<br>
+    <input type="text" name="name" required><br><br>
+
+    Phone:<br>
+    <input type="text" name="phone" required><br><br>
+
+    Type:<br>
+    <select name="type">
+        <option value="Personal">Personal</option>
+        <option value="Office">Office</option>
+        <option value="Other">Other</option>
+    </select><br><br>
+
+    <input type="submit" value="Save">
+</form>
+
+<hr>
+
+<%
+    String name = request.getParameter("name");
+    String phone = request.getParameter("phone");
+    String type = request.getParameter("type");
+
+    if(name != null && phone != null && type != null){
+%>
+
+<h3>Saved Entry</h3>
+
+<table border="1" align="center" cellpadding="10">
+    <tr>
+        <th>Name</th>
+        <th>Phone</th>
+        <th>Type</th>
+    </tr>
+    <tr>
+        <td><%= name %></td>
+        <td><%= phone %></td>
+        <td><%= type %></td>
+    </tr>
+</table>
+
+<%
+    }
+%>
+
+<br><br>
+<a href="logout.jsp">Logout</a>
+
+</body>
+</html>

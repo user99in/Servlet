@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Employee Management</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 30px; }
+    input { padding: 6px; margin: 6px 0; width: 250px; display: block; }
+    button { padding: 8px 20px; background: #2196F3; color: white;
+             border: none; cursor: pointer; border-radius: 4px; }
+    button:hover { background: #1976D2; }
+  </style>
+</head>
+<body>
+
+  <h2>Add Employee</h2>
+
+  <form action="EmployeeServlet" method="post">
+
+    <label>Employee Name:</label>
+    <input type="text"   name="empName" placeholder="Alice Kumar" required>
+
+    <label>Monthly Salary (₹):</label>
+    <input type="number" name="salary"  placeholder="75000" required>
+
+    <button type="submit">Add Employee</button>
+
+  </form>
+
+</body>
+</html>

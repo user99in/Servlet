@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Live Magic Input</title>
+
+<style>
+    body {
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        color: white;
+        font-family: Arial;
+        text-align: center;
+        margin-top: 100px;
+    }
+
+    h1 {
+        font-size: 40px;
+        text-shadow: 0 0 20px cyan;
+    }
+
+    input {
+        width: 300px;
+        padding: 12px;
+        font-size: 18px;
+        border: none;
+        outline: none;
+        border-radius: 10px;
+        box-shadow: 0 0 15px cyan;
+        transition: 0.3s;
+    }
+
+    input:focus {
+        box-shadow: 0 0 25px lime;
+        transform: scale(1.05);
+    }
+
+    #info {
+        margin-top: 30px;
+        font-size: 24px;
+        color: #00ffcc;
+        text-shadow: 0 0 15px #00ffcc;
+        animation: glow 1.5s infinite alternate;
+    }
+
+    @keyframes glow {
+        from { text-shadow: 0 0 10px #00ffcc; }
+        to { text-shadow: 0 0 30px #00ffcc, 0 0 40px cyan; }
+    }
+</style>
+
+<script>
+function sendData(val) {
+    var xhr = new XMLHttpRequest();
+
+    xhr.open("GET", "output.jsp?value=" + val, true);
+
+    xhr.onreadystatechange = function () {
+        if (xhr.readyState === 4 && xhr.status === 200) {
+            document.getElementById("info").innerHTML = xhr.responseText;
+        }
+    };
+
+    xhr.send();
+}
+</script>
+
+</head>
+<body>
+
+<h1>⚡ Live Magic Typing ⚡</h1>
+
+<input 
+    type="text" 
+    placeholder="Type something crazy..."
+    onkeyup="sendData(this.value)">
+
+<div id="info"></div>
+
+</body>
+</html>
